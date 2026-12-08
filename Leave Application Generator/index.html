@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Application Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .button {
+            padding: 10px 20px;
+            background-color: #5cb85c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background-color: #4cae4c;
+        }
+        .output {
+            margin-top: 20px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h2>Leave Application Generator</h2>
+<form id="leaveForm">
+    <div class="form-group">
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" name="studentName" required>
+    </div>
+    <div class="form-group">
+        <label for="class">Class:</label>
+        <input type="text" id="class" name="class" required>
+    </div>
+    <div class="form-group">
+        <label for="reason">Reason for Leave:</label>
+        <textarea id="reason" name="reason" rows="4" required></textarea>
+    </div>
+    <div class="form-group">
+        <label for="schoolname">School Name:</label>
+        <textarea id="schoolname" name="schoolname" required></textarea>
+    </div>
+    <div class="form-group">
+        <label for="leaveFrom">Leave From (Date):</label>
+        <input type="date" id="leaveFrom" name="leaveFrom" required>
+    </div>
+    <div class="form-group">
+        <label for="leaveTo">Leave To (Date):</label>
+        <input type="date" id="leaveTo" name="leaveTo" required>
+    </div>
+    <button type="button" class="button" onclick="generateApplication()">Generate Application</button>
+</form>
+
+<div class="output" id="output"></div>
+
+<script>
+    function generateApplication() {
+        const studentName = document.getElementById('studentName').value;
+        const studentClass = document.getElementById('class').value;
+        const reason = document.getElementById('reason').value;
+        const leaveFrom = document.getElementById('leaveFrom').value;
+        const leaveTo = document.getElementById('leaveTo').value;
+        const schoolname = document.getElementById('schoolname').value;
+
+        const applicationText = `
+            <p>To,<br>
+            The Principal,<br>
+            ${schoolname},<br>
+            
+            <p>Subject: Leave Application</p>
+            
+            <p>Respected Sir/Madam,</p>
+            
+            <p>I am ${studentName} of class ${studentClass}. I am writing to inform you that I need to take leave from ${leaveFrom} to ${leaveTo} beacuse ${reason}.</p>
+            
+            <p>I request you to kindly grant me leave for the mentioned period. I shall be highly obliged.</p>
+            
+            <p>Thank you.</p>
+            
+            <p>Sincerely,<br>
+            ${studentName}</p>
+        `;
+
+        document.getElementById('output').innerHTML = applicationText;
+    }
+</script>
+
+</body>
+</html>
