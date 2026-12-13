@@ -1,4 +1,5 @@
-name: Deploy Project Website
+
+name: Deploy IntroMate
 
 on:
   push:
@@ -10,16 +11,12 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,11 +24,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload project
+      - name: Upload IntroMate
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./IntroMate
+          path: ./intromate
 
-      - name: Deploy
-        id: deployment
+      - name: Deploy Website
         uses: actions/deploy-pages@v4
