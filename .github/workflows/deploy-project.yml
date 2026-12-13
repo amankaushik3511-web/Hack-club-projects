@@ -27,7 +27,7 @@ jobs:
       - name: Upload IntroMate
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./intromate
+          path: ./Intromate
 
       - name: Deploy Website
         uses: actions/deploy-pages@v4
