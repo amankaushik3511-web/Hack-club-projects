@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a short self-introduction in your chosen language.">
+  <title>IntroMate — Introduce Yourself</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="IntroMate home"><span class="brand-mark">✦</span> IntroMate</a>
+      <span class="top-note">A little intro. Any language.</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR STORY, YOUR WORDS</div>
+      <h1>Say hello to<br><span>the world.</span></h1>
+      <p class="subtitle">Share a few details. We’ll turn them into a friendly self-introduction in the language you choose.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="introForm" class="form-card">
+        <div class="section-heading">
+          <div>
+            <p class="step">STEP 01</p>
+            <h2>A little about you</h2>
+          </div>
+          <span class="sparkle">✧</span>
+        </div>
+
+        <div class="field">
+          <label for="name">What should we call you? <span>*</span></label>
+          <input id="name" name="name" type="text" maxlength="60" placeholder="e.g. Alex" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="place">Where are you from?</label>
+            <input id="place" name="place" type="text" maxlength="80" placeholder="e.g. Delhi, India">
+          </div>
+          <div class="field">
+            <label for="role">What do you do?</label>
+            <input id="role" name="role" type="text" maxlength="80" placeholder="e.g. Student, designer">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="interests">What do you enjoy?</label>
+          <input id="interests" name="interests" type="text" maxlength="120" placeholder="e.g. coding, music, football">
+          <small>Separate a few interests with commas.</small>
+        </div>
+
+        <div class="field">
+          <label for="fact">One fun fact about you</label>
+          <textarea id="fact" name="fact" rows="2" maxlength="160" placeholder="e.g. I can solve a Rubik’s cube!"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="language">Choose your introduction language <span>*</span></label>
+          <select id="language" name="language" required>
+            <option value="es">Spanish — Español</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi — हिन्दी</option>
+            <option value="fr">French — Français</option>
+            <option value="de">German — Deutsch</option>
+            <option value="it">Italian — Italiano</option>
+            <option value="pt">Portuguese — Português</option>
+            <option value="bn">Bengali — বাংলা</option>
+            <option value="ur">Urdu — اردو</option>
+            <option value="ar">Arabic — العربية</option>
+            <option value="zh">Chinese — 中文</option>
+            <option value="ja">Japanese — 日本語</option>
+            <option value="ko">Korean — 한국어</option>
+            <option value="ru">Russian — Русский</option>
+            <option value="tr">Turkish — Türkçe</option>
+            <option value="nl">Dutch — Nederlands</option>
+            <option value="uk">Ukrainian — Українська</option>
+            <option value="id">Indonesian — Bahasa Indonesia</option>
+            <option value="sw">Swahili — Kiswahili</option>
+          </select>
+          <small>Translation needs an internet connection.</small>
+        </div>
+
+        <button class="generate-btn" type="submit">
+          Create my introduction <span aria-hidden="true">↗</span>
+        </button>
+        <p class="privacy-note">Your details are used only to create the introduction on this page.</p>
+      </form>
+
+      <section class="result-card" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <p class="step">STEP 02</p>
+            <h2>Your introduction</h2>
+          </div>
+          <span class="result-icon">✦</span>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="speech-icon">“ ”</div>
+          <h3>Your words, beautifully introduced.</h3>
+          <p>Fill in a few details and your introduction will appear here.</p>
+        </div>
+        <div id="resultArea" class="result-area" hidden>
+          <span id="languageLabel" class="language-pill"></span>
+          <p id="introText" class="intro-text"></p>
+          <button id="copyBtn" class="copy-btn" type="button">Copy introduction <span>⧉</span></button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <div class="bottom-note"><span>✧</span> Small details make a great introduction.</div>
+      </section>
+    </section>
+
+    <footer>MADE TO HELP YOU CONNECT <span>♥</span> ONE INTRO AT A TIME</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
